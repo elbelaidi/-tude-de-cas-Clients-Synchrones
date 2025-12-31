@@ -1,0 +1,29 @@
+# Docker Compose pour Consul
+# Lancer avec: docker-compose up -d
+# UI Consul: http://localhost:8500
+
+version: '3.8'
+
+services:
+  consul:
+    image: consul:latest
+    container_name: consul-server
+    ports:
+      - "8500:8500"  # UI et API
+      - "8600:8600/udp"  # DNS
+      - "8300:8300"  # Server RPC
+      - "8301:8301"  # LAN Serf
+      - "8302:8302"  # WAN Serf
+    command: agent -server -bootstrap-expect=1 -ui -client=0.0.0.0
+    volumes:
+      - consul-data:/consul/data
+    networks:
+      - consul-network
+
+volumes:
+  consul-data:
+
+networks:
+  consul-network:
+    driver: bridge
+

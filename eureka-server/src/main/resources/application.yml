@@ -1,0 +1,36 @@
+# Configuration du Serveur Eureka
+spring:
+  application:
+    name: eureka-server
+
+server:
+  port: 8761
+
+# Configuration Eureka Server
+eureka:
+  client:
+    # Le serveur Eureka ne s'enregistre pas lui-même
+    register-with-eureka: false
+    # Le serveur Eureka n'a pas besoin de récupérer la liste des services
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: localhost
+
+# Configuration Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+

@@ -1,0 +1,45 @@
+# Configuration Eureka pour Service Voiture
+# Activer avec: --spring.profiles.active=eureka
+
+spring:
+  application:
+    name: service-voiture
+
+server:
+  port: 8081
+
+# Configuration Eureka Client
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    enabled: true
+  instance:
+    instance-id: service-voiture:8081
+    hostname: localhost
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+# Configuration Actuator pour health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    consul:
+      enabled: false
+
+# Délai de traitement pour tests (ms)
+app:
+  delay-ms: 0
+
+# Logging
+logging:
+  level:
+    com.example.voiture: DEBUG
+    org.springframework.cloud.netflix: DEBUG
+

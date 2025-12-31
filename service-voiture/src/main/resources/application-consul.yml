@@ -1,0 +1,55 @@
+# Configuration Consul pour Service Voiture
+# Activer avec: --spring.profiles.active=consul
+
+spring:
+  application:
+    name: service-voiture
+
+server:
+  port: 8081
+
+# Configuration Consul Discovery
+cloud:
+  consul:
+    host: localhost
+    port: 8500
+    discovery:
+      instance-id: service-voiture:8081
+      instance-name: service-voiture
+      hostname: localhost
+      port: 8081
+      prefer-ip-address: true
+      ip-address: 127.0.0.1
+      health-check-path: /actuator/health
+      health-check-interval: 10s
+      deregister: true
+      enabled: true
+
+# Désactiver Eureka si actif
+eureka:
+  client:
+    enabled: false
+
+# Configuration Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    consul:
+      enabled: true
+
+# Délai de traitement pour tests (ms)
+app:
+  delay-ms: 0
+
+# Logging
+logging:
+  level:
+    com.example.voiture: DEBUG
+    org.springframework.cloud.consul: DEBUG
+

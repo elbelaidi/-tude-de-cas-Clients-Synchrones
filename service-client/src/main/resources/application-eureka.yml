@@ -1,0 +1,41 @@
+# Configuration Eureka pour Service Client
+# Activer avec: --spring.profiles.active=eureka
+
+spring:
+  application:
+    name: service-client
+
+server:
+  port: 8080
+
+# Configuration Eureka Client
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    enabled: true
+  instance:
+    instance-id: service-client:8080
+    hostname: localhost
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+# Configuration Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    consul:
+      enabled: false
+
+# Logging
+logging:
+  level:
+    com.example.client: DEBUG
+    org.springframework.cloud.netflix: DEBUG
+

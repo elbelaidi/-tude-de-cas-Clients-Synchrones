@@ -1,0 +1,51 @@
+# Configuration Consul pour Service Client
+# Activer avec: --spring.profiles.active=consul
+
+spring:
+  application:
+    name: service-client
+
+server:
+  port: 8080
+
+# Configuration Consul Discovery
+cloud:
+  consul:
+    host: localhost
+    port: 8500
+    discovery:
+      instance-id: service-client:8080
+      instance-name: service-client
+      hostname: localhost
+      port: 8080
+      prefer-ip-address: true
+      ip-address: 127.0.0.1
+      health-check-path: /actuator/health
+      health-check-interval: 10s
+      deregister: true
+      enabled: true
+
+# Désactiver Eureka
+eureka:
+  client:
+    enabled: false
+
+# Configuration Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    consul:
+      enabled: true
+
+# Logging
+logging:
+  level:
+    com.example.client: DEBUG
+    org.springframework.cloud.consul: DEBUG
+

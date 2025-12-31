@@ -1,0 +1,51 @@
+# Configuration principale du Service Voiture
+# Ce fichier contient les paramètres par défaut
+
+spring:
+  application:
+    name: service-voiture
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:eureka}  # Par défaut: eureka, peut être changé à consul
+
+# Configuration serveur
+server:
+  port: ${SERVER_PORT:8081}
+
+# Configuration Actuator (health checks)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Configuration par défaut (surchargée par les profils)
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    hostname: localhost
+
+consul:
+  host: localhost
+  port: 8500
+  discovery:
+    instance-id: ${spring.application.name}:${server.port}
+    health-check-path: /actuator/health
+    health-check-interval: 10s
+
+# Délai artificiel pour tests de performance (en millisecondes)
+# 0 = pas de délai, 20 = 20ms, 50 = 50ms
+app:
+  delay-ms: ${DELAY_MS:0}
+
+# Logging
+logging:
+  level:
+    com.example.voiture: DEBUG
+    org.springframework.cloud: INFO
+
